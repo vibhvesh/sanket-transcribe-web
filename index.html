@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://stlu-001.sanketptt.com; img-src 'self' data:; base-uri 'none'; form-action 'none'" />
+  <link rel="icon" href="data:," />
+  <title>Sanket Transcribe</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Sanket Transcribe</h1>
+      <p class="subtitle">Record your voice or upload audio to turn speech into text.</p>
+      <div class="health-row">
+        <span id="health" class="health" role="status">Checking server…</span>
+        <button id="retryHealth" class="link" type="button">Check again</button>
+      </div>
+    </header>
+
+    <section class="card" aria-labelledby="audio-heading">
+      <h2 id="audio-heading">Audio</h2>
+      <div class="options">
+        <label for="language">Language
+          <select id="language">
+            <option value="auto">Auto</option>
+            <option value="en">English</option>
+            <option value="hi">Hindi</option>
+            <option value="gu">Gujarati</option>
+          </select>
+        </label>
+        <label class="check" for="translate">
+          <input id="translate" type="checkbox" />
+          Translate to English
+        </label>
+      </div>
+
+      <button id="recordBtn" class="primary" type="button" aria-pressed="false" disabled>Start recording</button>
+      <p id="timer" class="timer" aria-label="Recording duration">00:00</p>
+
+      <div class="divider"><span>or upload a file</span></div>
+      <label class="file-button" for="fileInput">Choose audio file</label>
+      <input id="fileInput" class="file-input" type="file" accept="audio/*,.wav,.mp3,.m4a,.aac,.ogg,.opus,.webm,.flac" disabled />
+      <p id="fileLabel" class="file-name">No file selected</p>
+      <button id="uploadBtn" class="secondary wide" type="button" disabled>Transcribe file</button>
+      <p class="hint">Maximum file size: 25 MB. Recordings stop automatically after 13 minutes.</p>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite">Loading…</p>
+
+    <section class="card" aria-labelledby="result-heading">
+      <h2 id="result-heading">Transcript</h2>
+      <div id="output" class="output placeholder" dir="auto" aria-live="polite">Your transcript will appear here.</div>
+      <p id="detected" class="hint"></p>
+      <div class="actions">
+        <button id="copyBtn" class="secondary" type="button" disabled>Copy text</button>
+        <button id="clearBtn" class="secondary" type="button" disabled>Clear</button>
+      </div>
+    </section>
+
+    <details class="card">
+      <summary>Sign-in (optional)</summary>
+      <p class="hint">Only needed if your server requires a username and password. These details stay in this browser tab until it is closed.</p>
+      <div class="auth">
+        <label for="username">Username
+          <input id="username" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" />
+        </label>
+        <label for="password">Password
+          <input id="password" type="password" autocomplete="off" />
+        </label>
+        <button id="clearAuth" class="secondary" type="button">Clear sign-in</button>
+      </div>
+    </details>
+
+    <footer>Audio is sent only to stlu-001.sanketptt.com.</footer>
+    <noscript><p class="status error">Enable JavaScript to use Sanket Transcribe.</p></noscript>
+  </main>
+</body>
+</html>
