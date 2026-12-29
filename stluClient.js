@@ -117,8 +117,14 @@ export async function transcribeAudio(blob, { language = CONFIG.defaultLanguage,
   const authorization = basicAuth(auth);
   if (authorization) headers.Authorization = authorization;
 
+  // The server reads language/task from the query string; headers are kept for compatibility.
+  const params = new URLSearchParams();
+  if (language && language !== 'auto') params.set('language', language);
+  if (translate) params.set('task', 'translate');
+  const query = params.toString();
+
   const result = await request(
-    '/api/transcribe',
+    `/api/transcribe${query ? `?${query}` : ''}`,
     { method: 'POST', headers, body: blob },
     CONFIG.transcribeTimeoutMs,
   );
